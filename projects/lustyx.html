@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lustyx (.lx) | ZEUN_OS</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .spec-item {
+      background: var(--win-bg);
+      border: 1px solid var(--border-dark);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .spec-item strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--accent); }
+    .terminal-box {
+      background: #0d0b14;
+      color: #00ff88;
+      border: 2px inset #444;
+      padding: 12px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px;
+      min-height: 76px;
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desktop-wrap">
+    <main class="win-window">
+      <div class="win-titlebar">
+        <span id="win-title">🧪 LUSTYX_MANUAL.txt — C:\Users\ZEUN-B174\Projects\Lustyx</span>
+        <div class="win-controls">
+          <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+        </div>
+      </div>
+
+      <div class="win-menubar">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <a class="btn-retro" href="../index.html">◀ 홈으로</a>
+          <a class="btn-retro" href="./xewnistan.html">🌌 XEWNISTAN 보기</a>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-retro" id="prof-btn">🎓 교수님 모드</button>
+          <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+        </div>
+      </div>
+
+      <div class="win-body">
+        <div style="margin-bottom:18px;">
+          <div class="name-row">
+            <h1 id="page-heading">🧪 Lustyx (.lx)</h1>
+            <span class="pixel-tag" id="ver-tag">v1.2.1 · Esolang</span>
+            <span class="pixel-tag">Pure Python</span>
+          </div>
+          <p class="bio" id="page-desc">
+            (크흠) 바이브코딩과 컴공 감성이 만나 탄생한 조금 수상한 난해한 프로그래밍 언어 인터프리터.
+            장난 같아 보이지만 의외로 <strong>진짜 컴파일러/인터프리터 풀스펙</strong>을 다 갖췄습니다.
+          </p>
+        </div>
+
+        <!-- 기술 스펙 -->
+        <section class="win-inset" style="margin-bottom:18px;">
+          <div class="mono" style="font-size:12px; color:var(--muted); margin-bottom:10px;">&gt; ARCHITECTURE_SPECS.ini</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <strong>⚙️ Recursive Descent Parser</strong>
+              외부 라이브러리 없이 순수 Python으로 직접 구현한 렉서 & 재귀 하강 파서.
+            </div>
+            <div class="spec-item">
+              <strong>🧬 Full Language Features</strong>
+              렉시컬 스코프, 클로저, 객체지향(OOP), 동시성, 구조화 예외 처리(26종) 및 표준 모듈 지원.
+            </div>
+            <div class="spec-item">
+              <strong>🌐 Pyodide Web Playground</strong>
+              설치 없이 브라우저에서 바로 `.lx` 코드를 실행해 볼 수 있는 웹 인터프리터 탑재.
+            </div>
+            <div class="spec-item">
+              <strong>🧩 VSCode Extension</strong>
+              쓸데없이(?) 고퀄리티 문법 하이라이팅용 VSCode 확장까지 별도 제작.
+            </div>
+          </div>
+        </section>
+
+        <!-- 전용 미니 장난감: 변명 컴파일러 -->
+        <section class="win-inset" style="margin-bottom:18px;" id="excuse-section">
+          <div class="mono" style="font-size:12px; color:var(--muted); margin-bottom:8px;">&gt; excuse_compiler.lx — 교수님께 들켰을 때 실행하세요</div>
+          <div class="terminal-box" id="terminal-out">$ lx run excuse_compiler.lx
+[READY] 아래 버튼을 눌러 변명을 컴파일하세요...</div>
+          <button class="btn-retro primary" id="compile-excuse-btn">▶ 변명 컴파일 실행</button>
+        </section>
+
+        <!-- 링크 -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="action-links">
+          <a class="btn-retro primary" href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">▶ 웹 플레이그라운드 실행</a>
+          <a class="btn-retro" href="https://github.com/ZEUN-B174/Lustyx" target="_blank" rel="noopener">🐙 GitHub 레포지토리</a>
+          <a class="btn-retro" href="../index.html">🏠 메인 데스크톱으로</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:var(--muted);" id="task-label">Lustyx v1.2.1</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (localStorage.getItem("zeun_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "☀️ 라이트";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+    });
+
+    // 변명 컴파일러
+    const excuses = [
+      "\"교수님, 이것은 단순 장난이 아니라 재귀 하강 파서와 클로저 스코프 구현 실습입니다.\"",
+      "\"키워드 이름만 조금 독특할 뿐, 내부 AST와 런타임 환경은 지극히 학술적입니다.\"",
+      "\"Pyodide WebAssembly 포팅과 VSCode Language Extension 개발 경험을 쌓기 위함이었습니다.\"",
+      "\"제발 보지 말아주세요... 아니, 보셨다면 에이쁠만 주시면 감사하겠습니다.\""
+    ];
+    let excuseIdx = 0;
+
+    document.getElementById("compile-excuse-btn").addEventListener("click", () => {
+      const out = document.getElementById("terminal-out");
+      const line = excuses[excuseIdx % excuses.length];
+      excuseIdx++;
+      out.textContent =
+        `$ lx run excuse_compiler.lx\n` +
+        `[LEXER] 토큰 분석 완료...\n` +
+        `[PARSER] AST 생성 성공 (0 errors, 99 warnings)\n` +
+        `[OUTPUT] ${line}`;
+    });
+
+    // 페이지 자체 교수님 모드
+    let isProf = false;
+    const profBtn = document.getElementById("prof-btn");
+    profBtn.addEventListener("click", () => {
+      isProf = !isProf;
+      profBtn.classList.toggle("active", isProf);
+      profBtn.textContent = isProf ? "🎓 교수님 ON" : "🎓 교수님 모드";
+
+      if (isProf) {
+        document.getElementById("win-title").textContent = "📘 COMPILER_REPORT.pdf — Academic Research";
+        document.getElementById("page-heading").textContent = "📘 Custom-DSL Recursive-Descent Interpreter";
+        document.getElementById("ver-tag").textContent = "v1.2.1 · Research";
+        document.getElementById("page-desc").textContent = "외부 파서 제너레이터에 의존하지 않고 순수 Python으로 어휘 분석, 구문 분석, AST 평가기 및 예외 처리 메커니즘을 구현한 프로그래밍 언어론 연구 프로젝트입니다.";
+        document.getElementById("excuse-section").style.display = "none";
+        document.getElementById("task-label").textContent = "Compiler_Research_v1.2.1";
+      } else {
+        document.getElementById("win-title").textContent = "🧪 LUSTYX_MANUAL.txt — C:\\Users\\ZEUN-B174\\Projects\\Lustyx";
+        document.getElementById("page-heading").textContent = "🧪 Lustyx (.lx)";
+        document.getElementById("ver-tag").textContent = "v1.2.1 · Esolang";
+        document.getElementById("page-desc").innerHTML = "(크흠) 바이브코딩과 컴공 감성이 만나 탄생한 조금 수상한 난해한 프로그래밍 언어 인터프리터. 장난 같아 보이지만 의외로 <strong>진짜 컴파일러/인터프리터 풀스펙</strong>을 다 갖췄습니다.";
+        document.getElementById("excuse-section").style.display = "block";
+        document.getElementById("task-label").textContent = "Lustyx v1.2.1";
+      }
+    });
+  </script>
+</body>
+</html>

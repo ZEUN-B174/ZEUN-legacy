@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XEWNISTAN | ZEUN_OS</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .san-bar-wrap {
+      height: 18px;
+      background: #141122;
+      border: 2px inset var(--border-dark);
+      margin: 8px 0 12px;
+      overflow: hidden;
+    }
+    .san-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #6c5ce7, #00f5d4);
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+    .dream-window {
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .feature-list li {
+      padding: 10px 12px;
+      background: var(--win-bg);
+      border: 1px solid var(--border-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="desktop-wrap">
+    <main class="win-window dream-window" id="dream-window">
+      <div class="win-titlebar">
+        <span>🌌 XEWNISTAN.exe — C:\Users\ZEUN-B174\Projects\XEWNISTAN</span>
+        <div class="win-controls">
+          <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+        </div>
+      </div>
+
+      <div class="win-menubar">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <a class="btn-retro" href="../index.html">◀ 홈으로</a>
+          <a class="btn-retro" href="./lustyx.html">🧪 Lustyx 보기</a>
+        </div>
+        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+      </div>
+
+      <div class="win-body">
+        <!-- 타이틀 배너 -->
+        <div style="margin-bottom:18px;">
+          <div class="name-row">
+            <h1>🌌 XEWNISTAN (헤우니스탄)</h1>
+            <span class="pixel-tag">개발 중</span>
+            <span class="pixel-tag">Ren'Py · Roguelite</span>
+          </div>
+          <p class="bio">
+            자각몽 기계 <strong>'드림링크(Dreamlink)'</strong>를 통해 끊임없이 변하는 꿈세계(허수의 바다)를 탐사하는 턴제 로그라이트 어드벤처.
+          </p>
+        </div>
+
+        <!-- 핵심 시스템 -->
+        <section class="win-inset" style="margin-bottom:18px;">
+          <div class="mono" style="font-size:12px; color:var(--muted); margin-bottom:10px;">&gt; GAME_SYSTEMS.md</div>
+          <ul class="feature-list">
+            <li>
+              <strong>🧠 정신력(SAN)이 곧 생존:</strong>
+              일반적인 HP 대신 <strong>정신력</strong>을 관리합니다. 이성치 구간에 따라 사용 가능한 스킬 효과와 이벤트의 결말이 뒤바뀝니다.
+            </li>
+            <li>
+              <strong>🌊 허수의 바다 탐사:</strong>
+              매 회차 새롭게 펼쳐지는 꿈세계 노드, 기묘한 조우, 그리고 선택에 따른 리스크와 보상이 얽힌 로그라이트 구조입니다.
+            </li>
+            <li>
+              <strong>🔥 개발자 코멘트:</strong>
+              <em>"이번엔 제발 던지지 맙시다 나 자신!"</em> — Ren'Py와 Python으로 차근차근 깎아 나가는 중입니다.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 전용 미니 장난감: 드림링크 정신력 테스트 -->
+        <section class="win-inset" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong class="mono" style="font-size:13px;">🌀 [드림링크 체험판] 이성치 체크</strong>
+            <span class="mono" style="font-size:12px;">SAN: <strong id="san-num">100</strong> / 100</span>
+          </div>
+          <div class="san-bar-wrap">
+            <div class="san-bar-fill" id="san-bar"></div>
+          </div>
+          <p id="san-log" style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+            현재 정신 상태가 매우 맑습니다. 드림링크에 접속해 보시겠습니까?
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-retro primary" id="dive-btn">🌀 허수의 바다 엿보기 (-25 SAN)</button>
+            <button class="btn-retro" id="wake-btn">☕ 현실로 복귀 (회복)</button>
+          </div>
+        </section>
+
+        <!-- 링크 -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn-retro primary" href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener">🐙 GitHub 레포지토리 가기</a>
+          <a class="btn-retro" href="../index.html">🏠 메인 데스크톱으로</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:var(--muted);">XEWNISTAN.exe 실행 중</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script>
+    // 시계 & 다크모드
+    function updateClock() {
+      document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (localStorage.getItem("zeun_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "☀️ 라이트";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+    });
+
+    // 드림링크 SAN 시뮬레이터
+    let san = 100;
+    const win = document.getElementById("dream-window");
+    const sanNum = document.getElementById("san-num");
+    const sanBar = document.getElementById("san-bar");
+    const sanLog = document.getElementById("san-log");
+
+    const sanStates = {
+      100: { text: "현재 정신 상태가 매우 맑습니다. 드림링크에 접속해 보시겠습니까?", filter: "none", rot: "0deg", bg: "linear-gradient(90deg, #6c5ce7, #00f5d4)" },
+      75:  { text: "꿈세계의 파도가 귓가에 스칩니다. 익숙하지만 어딘가 낯선 풍경입니다.", filter: "hue-rotate(25deg)", rot: "0.4deg", bg: "linear-gradient(90deg, #8b5cf6, #38bdf8)" },
+      50:  { text: "경계가 흐려지기 시작합니다. 스킬의 형태가 미묘하게 변질되고 있습니다...", filter: "hue-rotate(85deg) contrast(1.08)", rot: "-0.8deg", bg: "linear-gradient(90deg, #f59e0b, #ec4899)" },
+      25:  { text: "⚠️ 경고: 허수의 바다가 창문 너머로 넘쳐흐릅니다. 돌아가셔야 합니다!", filter: "hue-rotate(175deg) saturate(1.5) contrast(1.15)", rot: "1.4deg", bg: "linear-gradient(90deg, #ef4444, #a855f7)" },
+      0:   { text: "🌀 E R R O R : 여긴 헤우니스탄인가, HTML인가... (커피를 마셔 깨어나세요!)", filter: "invert(0.92) hue-rotate(180deg)", rot: "-1.6deg", bg: "#ff0055" }
+    };
+
+    function renderSan() {
+      const s = sanStates[san];
+      sanNum.textContent = san;
+      sanBar.style.width = `${san}%`;
+      sanBar.style.background = s.bg;
+      sanLog.textContent = s.text;
+      win.style.filter = s.filter;
+      win.style.transform = `rotate(${s.rot})`;
+    }
+
+    document.getElementById("dive-btn").addEventListener("click", () => {
+      if (san > 0) {
+        san = Math.max(0, san - 25);
+        renderSan();
+      }
+    });
+
+    document.getElementById("wake-btn").addEventListener("click", () => {
+      san = 100;
+      renderSan();
+    });
+  </script>
+</body>
+</html>
