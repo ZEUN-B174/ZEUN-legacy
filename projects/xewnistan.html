@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XEWNISTAN | ZEUN_OS</title>
+  <title>XEWNISTAN.exe | ZEUN_OS</title>
   <link rel="stylesheet" href="../style.css" />
   <style>
+    .dream-shell { transition: filter 0.4s ease; }
     .san-bar-wrap {
-      height: 18px;
+      height: 16px;
       background: #141122;
       border: 2px inset var(--border-dark);
-      margin: 8px 0 12px;
+      margin: 6px 0 12px;
       overflow: hidden;
     }
     .san-bar-fill {
@@ -19,98 +20,156 @@
       background: linear-gradient(90deg, #6c5ce7, #00f5d4);
       transition: width 0.35s ease, background 0.35s ease;
     }
-    .dream-window {
-      transition: filter 0.4s ease, transform 0.4s ease;
-    }
-    .feature-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      font-size: 13px;
-    }
-    .feature-list li {
-      padding: 10px 12px;
+    .encounter-box {
       background: var(--win-bg);
-      border: 1px solid var(--border-dark);
+      border: 2px inset var(--border-dark);
+      padding: 14px;
+      margin-bottom: 12px;
+      min-height: 94px;
     }
+    .encounter-title { font-weight: 800; color: var(--accent); margin-bottom: 4px; font-size: 14px; }
+    .encounter-text { font-size: 13px; color: var(--text); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .check-list li { padding: 6px 10px; background: var(--win-bg); border: 1px solid var(--border-dark); }
   </style>
 </head>
 <body>
 
-  <div class="desktop-wrap">
-    <main class="win-window dream-window" id="dream-window">
-      <div class="win-titlebar">
-        <span>🌌 XEWNISTAN.exe — C:\Users\ZEUN-B174\Projects\XEWNISTAN</span>
-        <div class="win-controls">
-          <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
-        </div>
+  <div id="surface-view" class="dream-shell" id="dream-shell">
+    <!-- 상단 타이틀바 -->
+    <div class="win-titlebar">
+      <span>🌌 XEWNISTAN.exe — C:\Users\ZEUN-B174\Projects\XEWNISTAN (Maximized)</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
+    </div>
 
-      <div class="win-menubar">
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <a class="btn-retro" href="../index.html">◀ 홈으로</a>
-          <a class="btn-retro" href="./lustyx.html">🧪 Lustyx 보기</a>
-        </div>
+    <!-- 메뉴바 -->
+    <div class="win-menubar">
+      <div class="mono"><strong>GAME</strong> &nbsp; <strong>DREAMLINK</strong> &nbsp; <strong>SANITY</strong></div>
+      <div style="display:flex; gap:6px;">
+        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
         <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
       </div>
+    </div>
 
-      <div class="win-body">
-        <!-- 타이틀 배너 -->
-        <div style="margin-bottom:18px;">
-          <div class="name-row">
-            <h1>🌌 XEWNISTAN (헤우니스탄)</h1>
+    <!-- 주소창 -->
+    <div class="win-addressbar">
+      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/projects/xewnistan.html" readonly />
+      <a class="btn-retro primary" href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener">🐙 GitHub</a>
+    </div>
+
+    <!-- 2단 탐색기 본문 -->
+    <div class="explorer-split">
+
+      <!-- 좌측 사이드바 -->
+      <aside class="explorer-left">
+        <section class="win-inset profile-box">
+          <div style="font-size:44px; margin-bottom:6px;">🌌</div>
+          <div class="name-row"><h1>XEWNISTAN</h1></div>
+          <div class="name-row" style="margin-bottom:8px;">
+            <span class="pixel-tag">헤우니스탄</span>
             <span class="pixel-tag">개발 중</span>
-            <span class="pixel-tag">Ren'Py · Roguelite</span>
           </div>
-          <p class="bio">
-            자각몽 기계 <strong>'드림링크(Dreamlink)'</strong>를 통해 끊임없이 변하는 꿈세계(허수의 바다)를 탐사하는 턴제 로그라이트 어드벤처.
+          <p class="bio" style="margin-bottom:12px;">
+            자각몽 기계 '드림링크'로 허수의 바다를 탐사하는 Ren'Py 턴제 로그라이트 어드벤처.
           </p>
-        </div>
+          <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:left;">
+            <div class="info-box"><span>ENGINE</span><strong>Ren'Py / Python</strong></div>
+            <div class="info-box"><span>GENRE</span><strong>Turn-based Roguelite</strong></div>
+            <div class="info-box"><span>GOAL</span><strong>이번엔 제발 안 던지기</strong></div>
+          </div>
+        </section>
 
-        <!-- 핵심 시스템 -->
-        <section class="win-inset" style="margin-bottom:18px;">
-          <div class="mono" style="font-size:12px; color:var(--muted); margin-bottom:10px;">&gt; GAME_SYSTEMS.md</div>
-          <ul class="feature-list">
-            <li>
-              <strong>🧠 정신력(SAN)이 곧 생존:</strong>
-              일반적인 HP 대신 <strong>정신력</strong>을 관리합니다. 이성치 구간에 따라 사용 가능한 스킬 효과와 이벤트의 결말이 뒤바뀝니다.
-            </li>
-            <li>
-              <strong>🌊 허수의 바다 탐사:</strong>
-              매 회차 새롭게 펼쳐지는 꿈세계 노드, 기묘한 조우, 그리고 선택에 따른 리스크와 보상이 얽힌 로그라이트 구조입니다.
-            </li>
-            <li>
-              <strong>🔥 개발자 코멘트:</strong>
-              <em>"이번엔 제발 던지지 맙시다 나 자신!"</em> — Ren'Py와 Python으로 차근차근 깎아 나가는 중입니다.
-            </li>
+        <nav class="win-inset" style="flex:1;">
+          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <ul class="folder-tree">
+            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
+            <li><a href="./xewnistan.html" class="current">├─ 🌌 XEWNISTAN.exe</a></li>
+            <li><a href="./lustyx.html">├─ 🧪 Lustyx_Manual.txt</a></li>
+            <li><a href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">├─ ▶ Lustyx_Playground</a></li>
+            <li><a href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener">└─ 🐙 XEWNISTAN Repo</a></li>
           </ul>
+        </nav>
+      </aside>
+
+      <!-- 우측 메인 영역 -->
+      <main class="explorer-right">
+
+        <!-- 핵심 컨셉 3열 -->
+        <section class="win-inset">
+          <div class="pane-section-title"><span>📖 CORE_MECHANICS.md</span><span>DESIGN DOC</span></div>
+          <div class="info-grid">
+            <div class="info-box">
+              <span>01. DREAMLINK</span>
+              <strong>자각몽 접속 장치</strong>
+              <p style="font-size:12px; color:var(--muted); margin-top:4px;">기계를 통해 매번 구조가 바뀌는 꿈세계 '허수의 바다'로 다이브합니다.</p>
+            </div>
+            <div class="info-box">
+              <span>02. SANITY = HP</span>
+              <strong>정신력 기반 생존</strong>
+              <p style="font-size:12px; color:var(--muted); margin-top:4px;">체력 대신 정신력이 생존을 좌우하며, 이성치에 따라 스킬과 이벤트가 변질됩니다.</p>
+            </div>
+            <div class="info-box">
+              <span>03. ROGUELITE</span>
+              <strong>턴제 전략 & 선택지</strong>
+              <p style="font-size:12px; color:var(--muted); margin-top:4px;">기묘한 조우와 리스크 높은 선택을 돌파하며 꿈의 심층으로 내려갑니다.</p>
+            </div>
+          </div>
         </section>
 
-        <!-- 전용 미니 장난감: 드림링크 정신력 테스트 -->
-        <section class="win-inset" style="margin-bottom:18px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong class="mono" style="font-size:13px;">🌀 [드림링크 체험판] 이성치 체크</strong>
-            <span class="mono" style="font-size:12px;">SAN: <strong id="san-num">100</strong> / 100</span>
+        <!-- 인터랙티브 미니 게임: 드림링크 탐사 시뮬레이터 -->
+        <section class="win-inset">
+          <div class="pane-section-title">
+            <span>🎮 [드림링크 체험판] 허수의 바다 미니 탐사</span>
+            <span class="mono">SAN: <strong id="san-num">100</strong>/100 · ✨ 파편: <strong id="shard-num">0</strong> · 층수: <strong id="depth-num">0</strong>F</span>
           </div>
-          <div class="san-bar-wrap">
-            <div class="san-bar-fill" id="san-bar"></div>
+
+          <div class="san-bar-wrap"><div class="san-bar-fill" id="san-bar"></div></div>
+
+          <div class="encounter-box">
+            <div class="encounter-title" id="enc-title">💤 드림링크 대기 중...</div>
+            <p class="encounter-text" id="enc-text">
+              정신이 맑습니다. 아래 [탐사 시작] 버튼을 눌러 허수의 바다로 다이브해 보세요. (정신력이 낮아질수록 화면이 점점 이상해집니다!)
+            </p>
           </div>
-          <p id="san-log" style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-            현재 정신 상태가 매우 맑습니다. 드림링크에 접속해 보시겠습니까?
-          </p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-retro primary" id="dive-btn">🌀 허수의 바다 엿보기 (-25 SAN)</button>
-            <button class="btn-retro" id="wake-btn">☕ 현실로 복귀 (회복)</button>
+
+          <div id="choice-area" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-retro primary" id="next-node-btn">🌀 다음 꿈 노드 탐사</button>
+            <button class="btn-retro" id="wake-btn">☕ 현실로 강제 기상 (리셋)</button>
           </div>
         </section>
 
-        <!-- 링크 -->
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn-retro primary" href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener">🐙 GitHub 레포지토리 가기</a>
-          <a class="btn-retro" href="../index.html">🏠 메인 데스크톱으로</a>
+        <!-- 하단 2열 (로드맵 + 개발 메모) -->
+        <div class="bottom-split">
+          <section class="win-inset">
+            <div class="pane-section-title"><span>🗺️ DEV_ROADMAP.txt</span></div>
+            <ul class="check-list">
+              <li>✅ 세계관 & 드림링크 핵심 설정 정립</li>
+              <li>🔧 정신력(SAN) 구간별 스킬 변이 로직 구현</li>
+              <li>🔧 턴제 전투 UI 및 로그라이트 노드 시스템</li>
+              <li>🔥 끝까지 안 던지고 프로토타입 완성하기</li>
+            </ul>
+          </section>
+
+          <section class="win-inset">
+            <div class="pane-section-title"><span>🛠️ TECH_STACK.cfg</span></div>
+            <div class="chips" style="margin-bottom:12px;">
+              <span class="chip">🎭 Ren'Py</span>
+              <span class="chip">🐍 Python</span>
+              <span class="chip">🎲 Turn-based</span>
+              <span class="chip">🌌 Roguelite</span>
+              <span class="chip">🧠 Sanity System</span>
+            </div>
+            <p style="font-size:12px; color:var(--muted);">
+              개발 진행 내역과 소스코드는 GitHub 레포지토리에서 실시간으로 확인하실 수 있습니다.
+            </p>
+          </section>
         </div>
-      </div>
-    </main>
+
+      </main>
+    </div>
   </div>
 
   <footer class="taskbar">
@@ -124,7 +183,7 @@
   </footer>
 
   <script>
-    // 시계 & 다크모드
+    // 시계 & 다크모드 유지
     function updateClock() {
       document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
     }
@@ -142,42 +201,118 @@
       themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
     });
 
-    // 드림링크 SAN 시뮬레이터
-    let san = 100;
-    const win = document.getElementById("dream-window");
+    // 드림링크 미니 로그라이트 시뮬레이터
+    let san = 100, shards = 0, depth = 0;
+    const shell = document.getElementById("surface-view");
     const sanNum = document.getElementById("san-num");
+    const shardNum = document.getElementById("shard-num");
+    const depthNum = document.getElementById("depth-num");
     const sanBar = document.getElementById("san-bar");
-    const sanLog = document.getElementById("san-log");
+    const encTitle = document.getElementById("enc-title");
+    const encText = document.getElementById("enc-text");
+    const choiceArea = document.getElementById("choice-area");
 
-    const sanStates = {
-      100: { text: "현재 정신 상태가 매우 맑습니다. 드림링크에 접속해 보시겠습니까?", filter: "none", rot: "0deg", bg: "linear-gradient(90deg, #6c5ce7, #00f5d4)" },
-      75:  { text: "꿈세계의 파도가 귓가에 스칩니다. 익숙하지만 어딘가 낯선 풍경입니다.", filter: "hue-rotate(25deg)", rot: "0.4deg", bg: "linear-gradient(90deg, #8b5cf6, #38bdf8)" },
-      50:  { text: "경계가 흐려지기 시작합니다. 스킬의 형태가 미묘하게 변질되고 있습니다...", filter: "hue-rotate(85deg) contrast(1.08)", rot: "-0.8deg", bg: "linear-gradient(90deg, #f59e0b, #ec4899)" },
-      25:  { text: "⚠️ 경고: 허수의 바다가 창문 너머로 넘쳐흐릅니다. 돌아가셔야 합니다!", filter: "hue-rotate(175deg) saturate(1.5) contrast(1.15)", rot: "1.4deg", bg: "linear-gradient(90deg, #ef4444, #a855f7)" },
-      0:   { text: "🌀 E R R O R : 여긴 헤우니스탄인가, HTML인가... (커피를 마셔 깨어나세요!)", filter: "invert(0.92) hue-rotate(180deg)", rot: "-1.6deg", bg: "#ff0055" }
-    };
+    const events = [
+      {
+        title: "🪞 금이 간 거울 회랑",
+        text: "거울 속의 내가 나보다 1초 늦게 웃고 있습니다. 손을 뻗어볼까요?",
+        c1: { label: "손을 뻗는다 (-25 SAN, +3 파편)", san: -25, shard: 3, res: "거울 너머에서 반짝이는 꿈의 파편을 낚아챘습니다... 손끝이 시립니다." },
+        c2: { label: "조용히 지나간다 (-5 SAN, +1 파편)", san: -5, shard: 1, res: "뒤통수가 따갑지만 무사히 회랑을 빠져나왔습니다." }
+      },
+      {
+        title: "🕰️ 거꾸로 도는 시계탑",
+        text: "허공에 떠 있는 시계탑에서 기묘한 자장가가 흘러나옵니다.",
+        c1: { label: "멜로디를 끝까지 듣는다 (-30 SAN, +4 파편)", san: -30, shard: 4, res: "시간 감각이 녹아내리는 대신 엄청난 양의 파편이 쏟아집니다!" },
+        c2: { label: "귀를 막고 뛴다 (-10 SAN, +1 파편)", san: -10, shard: 1, res: "어지럽지만 정신을 붙잡고 다음 구역으로 이동했습니다." }
+      },
+      {
+        title: "🥤 허수의 바다 자판기",
+        text: "정체불명의 보라색 음료가 1파편에 팔리고 있습니다. 마셔볼까요?",
+        c1: { label: "원샷한다 (+20 SAN, -1 파편)", san: 20, shard: -1, res: "포도 맛과 정전기 맛이 납니다! 머리가 조금 맑아졌습니다." },
+        c2: { label: "자판기를 발로 찬다 (-20 SAN, +2 파편)", san: -20, shard: 2, res: "자판기가 삐삐 울리며 파편을 뱉어냈습니다. 왠지 불길합니다." }
+      },
+      {
+        title: "👁️ 깊은 바다의 속삭임",
+        text: "\"여긴 게임인가, 아니면 네가 만든 HTML인가...\" 낮은 목소리가 울립니다.",
+        c1: { label: "대답해 준다 (-35 SAN, +5 파편)", san: -35, shard: 5, res: "현실의 경계가 크게 흔들렸지만 심층 파편을 얻었습니다!" },
+        c2: { label: "무시하고 눈을 감는다 (-10 SAN, +1 파편)", san: -10, shard: 1, res: "목소리가 서서히 멀어집니다." }
+      }
+    ];
 
-    function renderSan() {
-      const s = sanStates[san];
+    function updateSanVisuals() {
+      san = Math.max(0, Math.min(100, san));
+      shards = Math.max(0, shards);
       sanNum.textContent = san;
+      shardNum.textContent = shards;
+      depthNum.textContent = depth;
       sanBar.style.width = `${san}%`;
-      sanBar.style.background = s.bg;
-      sanLog.textContent = s.text;
-      win.style.filter = s.filter;
-      win.style.transform = `rotate(${s.rot})`;
+
+      if (san >= 75) {
+        sanBar.style.background = "linear-gradient(90deg, #6c5ce7, #00f5d4)";
+        shell.style.filter = "none";
+      } else if (san >= 45) {
+        sanBar.style.background = "linear-gradient(90deg, #f59e0b, #ec4899)";
+        shell.style.filter = "hue-rotate(35deg) contrast(1.06)";
+      } else if (san > 0) {
+        sanBar.style.background = "linear-gradient(90deg, #ef4444, #a855f7)";
+        shell.style.filter = "hue-rotate(140deg) saturate(1.4) contrast(1.12)";
+      } else {
+        sanBar.style.background = "#ff0055";
+        shell.style.filter = "invert(0.92) hue-rotate(180deg)";
+        encTitle.textContent = "🌀 SANITY 0 — 꿈세계에 잠식되었습니다!";
+        encText.textContent = `심층 ${depth}F에서 이성을 완전히 잃었습니다 (최종 획득 파편: ${shards}개). 현실로 강제 기상해 주세요!`;
+        renderDefaultButtons(true);
+      }
     }
 
-    document.getElementById("dive-btn").addEventListener("click", () => {
-      if (san > 0) {
-        san = Math.max(0, san - 25);
-        renderSan();
+    function renderDefaultButtons(collapsed = false) {
+      choiceArea.innerHTML = "";
+      if (!collapsed) {
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "btn-retro primary";
+        nextBtn.textContent = "🌀 다음 꿈 노드 탐사";
+        nextBtn.addEventListener("click", rollEvent);
+        choiceArea.appendChild(nextBtn);
       }
-    });
+      const wakeBtn = document.createElement("button");
+      wakeBtn.className = "btn-retro";
+      wakeBtn.textContent = "☕ 현실로 강제 기상 (리셋)";
+      wakeBtn.addEventListener("click", resetSim);
+      choiceArea.appendChild(wakeBtn);
+    }
 
-    document.getElementById("wake-btn").addEventListener("click", () => {
-      san = 100;
-      renderSan();
-    });
+    function rollEvent() {
+      depth++;
+      const ev = events[Math.floor(Math.random() * events.length)];
+      encTitle.textContent = `[${depth}F] ${ev.title}`;
+      encText.textContent = ev.text;
+      choiceArea.innerHTML = "";
+
+      [ev.c1, ev.c2].forEach((opt) => {
+        const b = document.createElement("button");
+        b.className = "btn-retro";
+        b.textContent = opt.label;
+        b.addEventListener("click", () => {
+          san += opt.san;
+          shards += opt.shard;
+          encText.textContent = opt.res;
+          renderDefaultButtons(false);
+          updateSanVisuals();
+        });
+        choiceArea.appendChild(b);
+      });
+    }
+
+    function resetSim() {
+      san = 100; shards = 0; depth = 0;
+      encTitle.textContent = "☕ 현실로 복귀했습니다.";
+      encText.textContent = "드림링크 연결이 정상적으로 해제되었습니다. 다시 탐사할 수 있습니다.";
+      renderDefaultButtons(false);
+      updateSanVisuals();
+    }
+
+    document.getElementById("next-node-btn").addEventListener("click", rollEvent);
+    document.getElementById("wake-btn").addEventListener("click", resetSim);
   </script>
 </body>
 </html>
