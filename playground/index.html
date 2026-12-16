@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B3F: PLAYGROUND | ZEUN_OS</title>
+  <link rel="icon" href="../avatar.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .hazard-banner {
+      background: repeating-linear-gradient(
+        -45deg,
+        #facc15,
+        #facc15 14px,
+        #18181b 14px,
+        #18181b 28px
+      );
+      padding: 6px;
+      border: 2px solid var(--border-deep);
+      margin-bottom: 14px;
+    }
+    .hazard-inner {
+      background: var(--win-panel);
+      padding: 12px 16px;
+      border: 2px solid var(--border-deep);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .progress-bar-bg {
+      height: 16px;
+      background: #141122;
+      border: 2px inset var(--border-dark);
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        #facc15,
+        #facc15 10px,
+        #eab308 10px,
+        #eab308 20px
+      );
+      transition: width 0.25s ease;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .slot-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .slot-grid { grid-template-columns: 1fr; } }
+
+    .slot-card {
+      background: var(--win-bg);
+      border: 2px dashed var(--border-dark);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 132px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .slot-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    /* 나중에 실제 장난감을 채울 때 .filled 클래스를 붙이면 실선 입체 카드로 바뀝니다 */
+    .slot-card.filled {
+      border-style: solid;
+      border-color: var(--border-deep);
+      box-shadow: inset 2px 2px 0 var(--border-light), inset -2px -2px 0 var(--border-dark), 3px 3px 0 rgba(30,27,46,0.2);
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .slot-num {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .slot-title { font-size: 14px; font-weight: 800; }
+    .slot-desc { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <div id="surface-view">
+    <!-- 상단 타이틀바 -->
+    <div class="win-titlebar">
+      <span>🚧 PLAYGROUND.exe — C:\Users\ZEUN-B174\Basement\B3F\Playground (SECRET)</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="지상으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <!-- 메뉴바 -->
+    <div class="win-menubar">
+      <div class="mono"><strong>B3F_LAB</strong> &nbsp; <strong>SANDBOX</strong> &nbsp; <strong>UNDER_CONSTRUCTION</strong></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <a class="btn-retro" href="../index.html#b2f">⬆️ B2F 창고로</a>
+        <a class="btn-retro primary" href="../index.html">☀️ 지상으로 복귀</a>
+        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+      </div>
+    </div>
+
+    <!-- 주소창 -->
+    <div class="win-addressbar">
+      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/playground/" readonly />
+      <a class="btn-retro" href="../index.html">홈</a>
+    </div>
+
+    <!-- 2단 탐색기 본문 -->
+    <div class="explorer-split">
+
+      <!-- 좌측 사이드바 -->
+      <aside class="explorer-left">
+        <section class="win-inset profile-box">
+          <div style="font-size:40px; margin-bottom:4px;">🚧</div>
+          <div class="name-row"><h1>B3F 놀이터</h1></div>
+          <div class="name-row" style="margin-bottom:8px;">
+            <span class="pixel-tag">SECRET ZONE</span>
+            <span class="pixel-tag">공사 중</span>
+          </div>
+          <p class="bio" style="margin-bottom:10px;">
+            무엇이 들어올지 아직 주인장도 모르는 비밀 실험실입니다. 쓸데없는 웹 장난감과 미니게임이 하나씩 증축될 예정입니다.
+          </p>
+          <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:left;">
+            <div class="info-box"><span>ACCESS</span><strong id="visitor-status">확인 중...</strong></div>
+            <div class="info-box"><span>INSTALLED TOYS</span><strong>0 / 6 슬롯</strong></div>
+          </div>
+        </section>
+
+        <nav class="win-inset" style="flex:1;">
+          <div class="pane-section-title"><span>📂 SECRET_DIR</span></div>
+          <ul class="folder-tree">
+            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (지상)</a></li>
+            <li><a href="../index.html#b2f">├─ 🌀 B2F_Storage\ (한 층 위로)</a></li>
+            <li><a href="./index.html" class="current">├─ 🚧 B3F_Playground\</a></li>
+            <li><a href="../projects/xewnistan.html">├─ 🌌 XEWNISTAN.exe</a></li>
+            <li><a href="../projects/lustyx.html">└─ 🧪 Lustyx_Manual.txt</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- 우측 메인 영역 -->
+      <main class="explorer-right">
+
+        <!-- 공사 중 배너 + 하찮은 진척도 버튼 -->
+        <section class="win-inset">
+          <div class="hazard-banner">
+            <div class="hazard-inner">
+              <div>
+                <div style="font-weight:900; font-size:15px;">🚧 UNDER CONSTRUCTION — B3F 확장 공사 현장</div>
+                <div style="font-size:12px; color:var(--muted);">안전모를 착용해 주세요. 아직 콘크리트가 안 말랐습니다.</div>
+              </div>
+              <button class="btn-retro primary" id="build-btn">🔨 공사 진척도 올리기</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+            <span class="mono">CONSTRUCTION PROGRESS</span>
+            <span class="mono" id="progress-label">0.00%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <div id="build-log" style="font-size:12px; color:var(--muted); min-height:18px;">
+            버튼을 눌러 제언의 코딩 속도를 재촉해 보세요.
+          </div>
+        </section>
+
+        <!-- 빈 카트리지 슬롯 6개 (나중에 장난감 추가할 자리!) -->
+        <section class="win-inset" style="flex:1;">
+          <div class="pane-section-title">
+            <span>🕹️ CARTRIDGE_SLOTS\ (증축 대기 중)</span>
+            <span>6 EMPTY</span>
+          </div>
+
+          <div class="slot-grid">
+            <!-- 나중에 장난감 추가 시: <a href="./파일명.html" class="slot-card filled"> 로 교체! -->
+            <div class="slot-card" data-slot="01">
+              <div>
+                <div class="slot-num">SLOT_01</div>
+                <div class="slot-title">[ 비어 있음 ]</div>
+              </div>
+              <div class="slot-desc">여기에 첫 번째 이상한 장난감이 들어올 예정입니다.</div>
+            </div>
+
+            <div class="slot-card" data-slot="02">
+              <div>
+                <div class="slot-num">SLOT_02</div>
+                <div class="slot-title">[ 아이디어 대기 중 ]</div>
+              </div>
+              <div class="slot-desc">무슨 미니게임을 넣을지 고민 중...</div>
+            </div>
+
+            <div class="slot-card" data-slot="03">
+              <div>
+                <div class="slot-num">SLOT_03</div>
+                <div class="slot-title">[ 출입 통제 구역 ]</div>
+              </div>
+              <div class="slot-desc">아직 바닥 타일도 안 깔았습니다.</div>
+            </div>
+
+            <div class="slot-card" data-slot="04">
+              <div>
+                <div class="slot-num">SLOT_04</div>
+                <div class="slot-title">[ ??? ]</div>
+              </div>
+              <div class="slot-desc">분명 새벽 3시에 갑자기 꽂혀서 뭔가를 만들 자리.</div>
+            </div>
+
+            <div class="slot-card" data-slot="05">
+              <div>
+                <div class="slot-num">SLOT_05</div>
+                <div class="slot-title">[ 자재 배송 중 ]</div>
+              </div>
+              <div class="slot-desc">HTML 벽돌과 JS 시멘트를 주문해 두었습니다.</div>
+            </div>
+
+            <div class="slot-card" data-slot="06">
+              <div>
+                <div class="slot-num">SLOT_06</div>
+                <div class="slot-title">[ 예비 슬롯 ]</div>
+              </div>
+              <div class="slot-desc">언제든 새 파일을 꽂아 무한 증축 가능합니다.</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:var(--muted);">B3F: PLAYGROUND (공사 중)</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 다크모드 유지
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (localStorage.getItem("zeun_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "☀️ 라이트";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+    });
+
+    // 토스트
+    function showToast(title, desc) {
+      const c = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.innerHTML = `<strong>${title}</strong>${desc}`;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.4s"; setTimeout(() => el.remove(), 400); }, 2800);
+    }
+
+    // 생존자 여부 체크
+    const savedStatus = localStorage.getItem("zeun_basement_status");
+    document.getElementById("visitor-status").textContent =
+      savedStatus ? "✅ 인증된 아지트 생존자" : "👀 URL 직통 침입자(?)";
+
+    // 하찮은 공사 진척도 장난감
+    const PROG_KEY = "zeun_b3f_progress";
+    let progress = parseFloat(localStorage.getItem(PROG_KEY) || "0");
+    const progLabel = document.getElementById("progress-label");
+    const progFill = document.getElementById("progress-fill");
+    const buildLog = document.getElementById("build-log");
+
+    function renderProgress() {
+      progress = Math.max(0, Math.min(99.99, progress));
+      progLabel.textContent = `${progress.toFixed(2)}%`;
+      progFill.style.width = `${progress}%`;
+      localStorage.setItem(PROG_KEY, progress.toFixed(2));
+    }
+    renderProgress();
+
+    const buildEvents = [
+      { d: 0.12, msg: "🔨 CSS 한 줄을 고쳤습니다! (+0.12%)" },
+      { d: 0.25, msg: "☕ 커피를 마셔서 코딩 속도가 올랐습니다! (+0.25%)" },
+      { d: -0.08, msg: "🐛 버그 하나 고쳤더니 두 개가 생겼습니다... (-0.08%)" },
+      { d: 0.00, msg: "🚂 잠깐 스타레일 일퀘 하고 왔습니다. (+0.00%)" },
+      { d: 0.19, msg: "✨ 좋은 아이디어가 스쳐 지나갔습니다! (+0.19%)" },
+      { d: -0.05, msg: "💀 저장 안 하고 창을 닫았습니다... (-0.05%)" }
+    ];
+
+    document.getElementById("build-btn").addEventListener("click", () => {
+      const ev = buildEvents[Math.floor(Math.random() * buildEvents.length)];
+      progress += ev.d;
+      renderProgress();
+      buildLog.textContent = ev.msg;
+    });
+
+    // 빈 슬롯 클릭 반응
+    const emptyMsgs = [
+      "아직 제언의 머릿속에만 존재하는 장난감입니다.",
+      "공사 자재가 도착하면 여기에 뭔가가 생깁니다!",
+      "빈 슬롯을 두드려보았다. 텅 빈 소리가 난다.",
+      "다음 업데이트를 기대해 주세요 :3"
+    ];
+    document.querySelectorAll(".slot-card:not(.filled)").forEach((card) => {
+      card.addEventListener("click", () => {
+        const slot = card.dataset.slot;
+        showToast(`🚧 SLOT_${slot} 비어 있음`, emptyMsgs[Math.floor(Math.random() * emptyMsgs.length)]);
+      });
+    });
+  </script>
+</body>
+</html>

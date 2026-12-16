@@ -101,7 +101,8 @@
           <div class="pane-section-title"><span>🚪 WARP_GATE.lnk</span></div>
           <div style="display:flex; flex-direction:column; gap:6px;">
             <button class="btn-retro" id="warp-b1f-btn" style="justify-content:center;">🔒 B1F 지하실 방탈출</button>
-            <button class="btn-retro primary" id="warp-b2f-btn" style="justify-content:center;">🌀 B2F 이상한 창고</button>
+            <button class="btn-retro" id="warp-b2f-btn" style="justify-content:center;">🌀 B2F 이상한 창고</button>
+            <a class="btn-retro primary" href="./playground/index.html" style="justify-content:center;">🚧 B3F 비밀 놀이터</a>
             <button class="btn-retro" id="reset-save-btn" style="justify-content:center;">🔄 기록 초기화</button>
           </div>
         </section>
@@ -317,7 +318,10 @@
       </div>
     </div>
 
-    <div style="text-align:center; margin-top:24px;">
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:24px;">
+      <a class="btn-retro" id="enter-b3f-btn" href="./playground/index.html" style="font-size:14px; padding:10px 18px;">
+        🚧 더 깊은 곳으로 (B3F 비밀 놀이터)
+      </a>
       <button class="btn-retro primary" id="elevator-up-btn" style="font-size:15px; padding:10px 22px;">
         🛗 진짜 지상으로 올라가는 엘리베이터 타기
       </button>
@@ -862,6 +866,19 @@
       restoreSurface();
       showToast("🏃 비상 탈출", "성격이 급하시군요... 무사히 지상으로 모셔다 드렸습니다! :3");
     });
+    // B2F -> B3F 이동 시 생존자 기록 & 탈출 업적 먼저 저장
+    document.getElementById("enter-b3f-btn").addEventListener("click", () => {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        localStorage.setItem(STORAGE_KEY, "normal");
+      }
+      unlockAchievement("escape");
+    });
+
+    // B3F에서 "../index.html#b2f" 로 한 층 올라왔을 때 바로 B2F 열기
+    if (location.hash === "#b2f") {
+      showScene("b2f");
+      history.replaceState(null, "", location.pathname);
+    }
   </script>
 </body>
 </html>
