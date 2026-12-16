@@ -58,11 +58,11 @@ body {
    ========================================= */
 #surface-view {
   width: 100%;
-  min-height: calc(100vh - 44px);
+  min-height: 100vh;
+  padding-bottom: 48px; /* ⭐ 작업표시줄(44px)에 가리지 않게 여백 확보 */
   display: flex;
   flex-direction: column;
   background: var(--win-bg);
-  border-bottom: 2px solid var(--border-deep);
 }
 
 /* 하위 페이지(projects/*.html) 공용 컨테이너 */
